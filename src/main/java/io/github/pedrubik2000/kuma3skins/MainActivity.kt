@@ -648,8 +648,8 @@ class MainActivity : Activity() {
         val IMAGES = setOf("jpg", "jpeg", "png", "webp")
         val AUDIO = setOf("mp3", "m4a", "aac", "ogg", "opus", "wav", "flac")
         val PAGE = mapOf(
-            KeyEvent.KEYCODE_VOLUME_DOWN to "next", KeyEvent.KEYCODE_PAGE_DOWN to "next",
-            KeyEvent.KEYCODE_VOLUME_UP to "prev", KeyEvent.KEYCODE_PAGE_UP to "prev")
+            KeyEvent.KEYCODE_VOLUME_UP to "next", KeyEvent.KEYCODE_PAGE_DOWN to "next", // Boox Page: the upper button is "next" (user)
+            KeyEvent.KEYCODE_VOLUME_DOWN to "prev", KeyEvent.KEYCODE_PAGE_UP to "prev")
         val DPAD = setOf("up", "down", "left", "right")
         val PAD = mapOf(
             KeyEvent.KEYCODE_DPAD_UP to "up", KeyEvent.KEYCODE_DPAD_DOWN to "down",
