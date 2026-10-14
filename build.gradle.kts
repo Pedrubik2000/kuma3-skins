@@ -12,8 +12,8 @@ android {
         applicationId = "io.github.pedrubik2000.kuma3skins"
         minSdk = 30
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.4.0"
     }
 
     // release key from the environment (never in the repo); without it, release builds are unsigned

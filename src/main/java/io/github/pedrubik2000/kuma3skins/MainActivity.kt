@@ -57,6 +57,8 @@ class MainActivity : Activity() {
 
     /** This page is kuma3 Skins' settings (assets/settings), opened from a skin; Back returns to the skin. */
     private var inSettings = false
+    /** E-ink skins (Ink) take the page-turn buttons, which reach apps as volume keys; off for every other skin. */
+    private var pageKeys = false
 
     /** The settings page (true) or back to the skin: a fresh activity, like a skin switch. */
     private fun showSettings(open: Boolean) {
@@ -76,6 +78,7 @@ class MainActivity : Activity() {
         window.setDecorFitsSystemWindows(false)
         web = WebView(this).apply {
             setBackgroundColor(0xFF000000.toInt())
+            overScrollMode = android.view.View.OVER_SCROLL_NEVER // no glow (on e-ink it is a smear)
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.allowFileAccess = true // card media from /sdcard/<collection>/collection.media
@@ -145,6 +148,10 @@ class MainActivity : Activity() {
     /** A gamepad (8BitDo Micro): D-pad, A B X Y, L1 R1 go to the page's pad(); nothing else of
      *  it reaches Android (its B would be Back). The D-pad repeats while held, the buttons don't. */
     override fun dispatchKeyEvent(e: KeyEvent): Boolean {
+        PAGE[e.keyCode]?.takeIf { pageKeys }?.let { k ->
+            if (e.action == KeyEvent.ACTION_DOWN) web.evaluateJavascript("window.pad && pad('$k')", null)
+            return true
+        }
         val k = PAD[e.keyCode] ?: return super.dispatchKeyEvent(e)
         if (e.action == KeyEvent.ACTION_DOWN && (e.repeatCount == 0 || k in DPAD))
             web.evaluateJavascript("window.pad && pad('$k')", null)
@@ -421,6 +428,10 @@ class MainActivity : Activity() {
             v.vibrate(VibrationEffect.createWaveform(longArrayOf(0) + timings, -1))
         }
 
+        /** 1 = the page buttons (volume, page up/down) go to pad("next"/"prev") instead of the volume. */
+        @JavascriptInterface
+        fun pageKeys(on: Int) { pageKeys = on == 1 }
+
         @JavascriptInterface
         fun model(): String = Build.MODEL
 
@@ -636,6 +647,9 @@ class MainActivity : Activity() {
         val PACKAGES = listOf(KUMA3, "com.ichi2.anki.debug", "com.ichi2.anki")
         val IMAGES = setOf("jpg", "jpeg", "png", "webp")
         val AUDIO = setOf("mp3", "m4a", "aac", "ogg", "opus", "wav", "flac")
+        val PAGE = mapOf(
+            KeyEvent.KEYCODE_VOLUME_DOWN to "next", KeyEvent.KEYCODE_PAGE_DOWN to "next",
+            KeyEvent.KEYCODE_VOLUME_UP to "prev", KeyEvent.KEYCODE_PAGE_UP to "prev")
         val DPAD = setOf("up", "down", "left", "right")
         val PAD = mapOf(
             KeyEvent.KEYCODE_DPAD_UP to "up", KeyEvent.KEYCODE_DPAD_DOWN to "down",
