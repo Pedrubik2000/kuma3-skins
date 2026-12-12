@@ -1,5 +1,7 @@
 # kuma3 Skins
 
+**No longer maintained (December 2026).** This repository is archived: the last release keeps working, but it gets no updates.
+
 Different review screens for [kuma3](https://github.com/Pedrubik2000/kuma3-anki-app) (my AnkiDroid build with
 FSRS-7 + RWKV) on Android. The skins show and answer kuma3's own cards through its content provider. Scheduling,
 sync and the collection stay in kuma3.
